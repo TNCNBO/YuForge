@@ -775,14 +775,18 @@ export function useThreadStream({
               is_plan_mode: context.mode === "pro" || context.mode === "ultra",
               subagent_enabled: context.mode === "ultra",
               reasoning_effort:
-                context.reasoning_effort ??
-                (context.mode === "ultra"
-                  ? "high"
-                  : context.mode === "pro"
-                    ? "medium"
-                    : context.mode === "thinking"
+                context.mode === "flash"
+                  ? "none"
+                  : (((context.reasoning_effort as string) === "minimal"
                       ? "low"
-                      : undefined),
+                      : context.reasoning_effort) ??
+                    (context.mode === "ultra"
+                      ? "high"
+                      : context.mode === "pro"
+                        ? "medium"
+                        : context.mode === "thinking"
+                          ? "low"
+                          : undefined)),
               thread_id: threadId,
             },
           },

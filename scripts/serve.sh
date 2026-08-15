@@ -105,6 +105,30 @@ _kill_repo_port() {
     fi
 }
 
+_kill_windows_repo_processes() {
+    case "$(uname -s 2>/dev/null)" in
+        MINGW*|MSYS*) ;;
+        *) return 0 ;;
+    esac
+
+    local root_win
+    root_win=$(cygpath -w "$REPO_ROOT" 2>/dev/null || printf '%s' "$REPO_ROOT")
+    powershell.exe -NoProfile -Command \
+        "\$root='$root_win'; Get-CimInstance Win32_Process | Where-Object { \$_.CommandLine -like ('*'+\$root+'*') -and \$_.CommandLine -match 'uvicorn app.gateway.app:app|next dev|next start|next-server|nginx.exe' } | ForEach-Object { taskkill.exe /PID \$_.ProcessId /T /F | Out-Null }" \
+        >/dev/null 2>&1 || true
+}
+
+_kill_windows_repo_ports() {
+    case "$(uname -s 2>/dev/null)" in
+        MINGW*|MSYS*) ;;
+        *) return 0 ;;
+    esac
+
+    powershell.exe -NoProfile -Command \
+        "\$ports=8001,3000; Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { \$ports -contains \$_.LocalPort } | ForEach-Object { \$p=Get-CimInstance Win32_Process -Filter ('ProcessId='+\$_.OwningProcess) -ErrorAction SilentlyContinue; if (\$p.CommandLine -like '*deer-flow*') { taskkill.exe /PID \$_.OwningProcess /T /F | Out-Null } }" \
+        >/dev/null 2>&1 || true
+}
+
 _is_port_listening() {
     local port=$1
 
@@ -121,7 +145,11 @@ _is_port_listening() {
     fi
 
     if command -v netstat >/dev/null 2>&1; then
-        if netstat -ltn 2>/dev/null | awk '{print $4}' | grep -Eq "(^|[.:])${port}$"; then
+        if [[ "$(uname -s 2>/dev/null)" == MINGW* || "$(uname -s 2>/dev/null)" == MSYS* ]]; then
+            if netstat -ano 2>/dev/null | grep -Eq "[.:]${port}[[:space:]].*LISTENING"; then
+                return 0
+            fi
+        elif netstat -ltn 2>/dev/null | awk '{print $4}' | grep -Eq "(^|[.:])${port}$"; then
             return 0
         fi
     fi
@@ -175,6 +203,8 @@ _kill_repo_nginx() {
 
 stop_all() {
     echo "Stopping all services..."
+    _kill_windows_repo_processes
+    _kill_windows_repo_ports
     _kill_repo_processes "uvicorn app.gateway.app:app"
     _kill_repo_processes "next dev"
     _kill_repo_processes "next start"
@@ -182,6 +212,10 @@ stop_all() {
     nginx -c "$REPO_ROOT/docker/nginx/nginx.local.conf" -p "$REPO_ROOT" -s quit 2>/dev/null || true
     sleep 1
     _kill_repo_nginx
+    # Windows process trees can take a moment to release their listening sockets.
+    case "$(uname -s 2>/dev/null)" in
+        MINGW*|MSYS*) sleep 2 ;;
+    esac
     # Force-kill any survivors still holding the service ports
     _kill_repo_port 8001
     _kill_repo_port 3000
@@ -365,7 +399,7 @@ mkdir -p temp/client_body_temp temp/proxy_temp temp/fastcgi_temp temp/uwsgi_temp
 # 1. Gateway API
 run_service "Gateway" \
     "cd backend && PYTHONPATH=. uv run uvicorn app.gateway.app:app --host 0.0.0.0 --port 8001 $GATEWAY_EXTRA_FLAGS > ../logs/gateway.log 2>&1" \
-    8001 30
+    8001 60
 
 # 2. Frontend
 run_service "Frontend" \

@@ -1,8 +1,8 @@
-# 🦌 [About DeerFlow 2.0](https://github.com/bytedance/deer-flow)
+# About YuForge
 
-> **From Open Source, Back to Open Source**
+> **A personal agent workspace built on open source.**
 
-**DeerFlow** (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is a community-driven SuperAgent harness that researches, codes, and creates.
+**YuForge** is a personal AI workspace built on the open-source [DeerFlow](https://github.com/bytedance/deer-flow) project.
 With the help of sandboxes, memories, tools and skills, it handles
 different levels of tasks that could take minutes to hours.
 

@@ -34,7 +34,13 @@ is_port_listening() {
     fi
 
     if command -v netstat >/dev/null 2>&1; then
-        if netstat -ltn 2>/dev/null | awk '{print $4}' | grep -Eq "(^|[.:])${PORT}$"; then
+        # Git Bash on Windows provides the Windows netstat implementation,
+        # which uses `-ano` and reports LISTENING instead of Linux's `-ltn`.
+        if [[ "$(uname -s 2>/dev/null)" == MINGW* || "$(uname -s 2>/dev/null)" == MSYS* ]]; then
+            if netstat -ano 2>/dev/null | grep -Eq "[.:]${PORT}[[:space:]].*LISTENING"; then
+                return 0
+            fi
+        elif netstat -ltn 2>/dev/null | awk '{print $4}' | grep -Eq "(^|[.:])${PORT}$"; then
             return 0
         fi
     fi

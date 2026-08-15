@@ -1,18 +1,20 @@
 /**
- * About DeerFlow markdown content. Inlined to avoid raw-loader dependency
+ * About YuForge markdown content. Inlined to avoid raw-loader dependency
  * (Turbopack cannot resolve raw-loader for .md imports).
  */
-export const aboutMarkdown = `# 🦌 [About DeerFlow 2.0](https://github.com/bytedance/deer-flow)
+export const aboutMarkdown = `# About YuForge
 
-> **From Open Source, Back to Open Source**
+> **A personal agent workspace built on open source.**
 
-DeerFlow (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is an open-source **super agent harness** that orchestrates **sub-agents**, **memory**, and **sandboxes** to do almost anything — powered by **extensible skills**.
+YuForge is a personal AI workspace for orchestrating **sub-agents**, **memory**, sandboxes, and extensible skills.
+
+YuForge is based on the open-source [DeerFlow](https://github.com/bytedance/deer-flow) project. Its upstream attribution and MIT license are retained.
 
 ---
 
 ## 🚀 Core Features
 
-* **Skills & Tools**: With built-in and extensible skills and tools, DeerFlow can do almost anything.
+* **Skills & Tools**: Built-in and extensible skills and tools support a wide range of tasks.
 * **Sub-Agents**: Sub-Agents help the main agent to do the tasks that are too complex to be done by the main agent.
 * **Sandbox & File System**: Safely execute code and manipulate files in the sandbox.
 * **Context Engineering**: Isolated sub-agent context, summarization to keep the context window sharp.
@@ -24,21 +26,21 @@ DeerFlow (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is a
 
 ![Star History Chart](https://api.star-history.com/svg?repos=bytedance/deer-flow&type=Date)
 
-Explore DeerFlow on GitHub: [github.com/bytedance/deer-flow](https://github.com/bytedance/deer-flow)
+Explore the upstream DeerFlow project: [github.com/bytedance/deer-flow](https://github.com/bytedance/deer-flow)
 
 ## 🌐 Official Website
 
-Visit the official website of DeerFlow: [deerflow.tech](https://deerflow.tech/)
+YuForge runs from your own local or deployed instance.
 
 ## 📧 Support
 
-If you have any questions or need help, please contact us at [support@deerflow.tech](mailto:support@deerflow.tech).
+For the upstream project, refer to its GitHub repository.
 
 ---
 
 ## 📜 License
 
-DeerFlow is proudly open source and distributed under the **MIT License**.
+YuForge retains the upstream project's **MIT License**.
 
 ---
 

@@ -8,8 +8,11 @@ import { I18nProvider } from "@/core/i18n/context";
 import { detectLocaleServer } from "@/core/i18n/server";
 
 export const metadata: Metadata = {
-  title: "DeerFlow",
-  description: "A LangChain-based framework for building super agents.",
+  title: "YuForge",
+  description: "A personal AI workspace for building and running agent workflows.",
+  icons: {
+    icon: "/brand/yuforge-fish.png",
+  },
 };
 
 export default async function RootLayout({
